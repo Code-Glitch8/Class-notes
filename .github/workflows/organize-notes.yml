@@ -1,0 +1,52 @@
+name: Organize Class Notes
+
+on:
+  push:
+    paths:
+      - "*.pdf"
+      - "**/*.pdf"
+  schedule:
+    # 21:00 UTC = 02:30 IST (next calendar day).
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: organize-class-notes
+  cancel-in-progress: false
+
+jobs:
+  organize:
+    # Do not retrigger the workflow for its own PDF-moving commit.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF text extraction
+        run: python -m pip install --upgrade pymupdf
+
+      - name: Organize PDFs
+        run: python scripts/organize_notes.py --apply
+
+      - name: Commit and push organization changes
+        run: |
+          if [[ -n "$(git status --porcelain)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: automatically organize class notes"
+            git push
+          else
+            echo "No new PDFs need organizing."
+          fi
