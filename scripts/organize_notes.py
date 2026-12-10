@@ -34,6 +34,13 @@ RULES = [
     ("Chemistry/Physical Chemistry", "Structure of Atom", ["Structure of Atom"]),
     ("Chemistry/Physical Chemistry", "Thermodynamics", ["Thermodynamics"]),
 
+    ("Chemistry/Organic Chemistry", "General Organic Chemistry",
+     ["General Organic Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", "Some Basic Principles of Organic Chemistry", "GOC"]),
+    ("Chemistry/Organic Chemistry", "Isomerism", ["Isomerism"]),
+    ("Chemistry/Organic Chemistry", "Hydrocarbons", ["Hydrocarbons"]),
+    ("Chemistry/Organic Chemistry", "Purification and Characterisation of Organic Compounds",
+     ["Purification and Characterisation of Organic Compounds", "Purification and Characterization of Organic Compounds"]),
+
     ("Chemistry/Inorganic Chemistry", "Chemical Bonding and Molecular Structure",
      ["Chemical Bonding and Molecular Structure"]),
     ("Chemistry/Inorganic Chemistry", "Classification of Elements and Periodicity in Properties",
@@ -64,7 +71,8 @@ def find_rule(text: str) -> Optional[tuple[str, str]]:
     normalized = normalize(text)
     candidates: list[tuple[int, tuple[str, str]]] = []
     for subject, chapter, aliases in RULES:
-        lengths = [len(normalize(alias)) for alias in aliases if normalize(alias) in normalized]
+        padded = f" {normalized} "
+        lengths = [len(normalize(alias)) for alias in aliases if f" {normalize(alias)} " in padded]
         if lengths:
             candidates.append((max(lengths), (subject, chapter)))
 
