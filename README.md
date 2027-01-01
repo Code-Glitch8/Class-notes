@@ -23,6 +23,8 @@ The GitHub Actions workflow **Organize Class Notes**:
 - Runs a daily catch-up scan at **02:30 IST** (21:00 UTC).
 - Can also be started manually from the repository's **Actions** tab.
 - Sorts PDFs by subject and chapter using their filenames, then checks the first pages of generically named PDFs.
+- Files KMQ question sets under Organic Chemistry.
+- Keeps chapter-specific PRO, Top Relevant PYQ, and Assignment PDFs with their chapters; generic ones go to Physics or Mathematics resource folders.
 - Sends unrecognized PDFs to `Review Needed/` rather than guessing.
 - Never overwrites a same-named PDF; a numeric suffix is added when necessary.
 

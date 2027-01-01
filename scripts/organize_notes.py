@@ -36,6 +36,7 @@ RULES = [
     ("Chemistry/Physical Chemistry", "Structure of Atom", ["Structure of Atom"]),
     ("Chemistry/Physical Chemistry", "Thermodynamics", ["Thermodynamics"]),
 
+    ("Chemistry/Organic Chemistry", "KMQ", ["KMQ"]),
     ("Chemistry/Organic Chemistry", "General Organic Chemistry",
      ["General Organic Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", "Some Basic Principles of Organic Chemistry", "Some Basic Principles and Techniques", "GOC"]),
     ("Chemistry/Organic Chemistry", "Isomerism", ["Isomerism"]),
@@ -63,6 +64,15 @@ RULES = [
     ("Mathematics", "Trigonometric Functions", ["Trigonometric Functions"]),
 ]
 
+# Resource-type fallbacks are used only when no chapter name is recognized.
+# Chapter-specific PDFs stay grouped with their chapter, even when their title
+# also contains PRO, PYQ, or Assignment.
+RESOURCE_RULES = [
+    ("Physics", "PRO", ["PRO"]),
+    ("Physics", "Top Relevant PYQs", ["Top Relevant PYQ", "Top Relevant PYQs"]),
+    ("Mathematics", "Assignments", ["Assignment", "Assignments"]),
+]
+
 
 def normalize(value: str) -> str:
     value = value.lower().replace(".pdf", "")
@@ -72,22 +82,29 @@ def normalize(value: str) -> str:
 
 def find_rule(text: str) -> Optional[tuple[str, str]]:
     normalized = normalize(text)
-    candidates: list[tuple[int, tuple[str, str]]] = []
-    for subject, chapter, aliases in RULES:
-        padded = f" {normalized} "
-        lengths = [len(normalize(alias)) for alias in aliases if f" {normalize(alias)} " in padded]
-        if lengths:
-            candidates.append((max(lengths), (subject, chapter)))
+    padded = f" {normalized} "
 
-    if not candidates:
-        return None
+    # Try chapter rules first so a file such as "PRO 04 Laws of Motion"
+    # remains inside the Laws of Motion chapter instead of a generic PRO folder.
+    for rule_set in (RULES, RESOURCE_RULES):
+        candidates: list[tuple[int, tuple[str, str]]] = []
+        for subject, chapter, aliases in rule_set:
+            lengths = [
+                len(normalize(alias))
+                for alias in aliases
+                if f" {normalize(alias)} " in padded
+            ]
+            if lengths:
+                candidates.append((max(lengths), (subject, chapter)))
 
-    # Prefer the most specific chapter phrase. If equally specific phrases
-    # point to different chapters, leave the PDF for manual review.
-    longest = max(length for length, _ in candidates)
-    winners = {rule for length, rule in candidates if length == longest}
-    return next(iter(winners)) if len(winners) == 1 else None
+        if candidates:
+            longest = max(length for length, _ in candidates)
+            winners = {rule for length, rule in candidates if length == longest}
+            # If equally specific phrases point to different folders, keep the
+            # file in Review Needed rather than making an unsafe guess.
+            return next(iter(winners)) if len(winners) == 1 else None
 
+    return None
 
 def extract_first_pages(path: Path) -> str:
     try:
