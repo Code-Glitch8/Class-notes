@@ -7,6 +7,7 @@ Physics PDFs are grouped by chapter:
 - Laws of Motion - Friction
 - Mathematical Tools
 - Motion in a Plane
+- Rotational Motion
 - Motion in a Straight Line
 - Scalars and Vectors
 - Units and Measurements
