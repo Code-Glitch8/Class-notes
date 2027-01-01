@@ -8,9 +8,10 @@ A chapter-wise library of Class 11/JEE study PDFs.
 - [Chemistry](./Chemistry/README.md)
   - [Physical Chemistry](./Chemistry/Physical%20Chemistry/)
   - [Inorganic Chemistry](./Chemistry/Inorganic%20Chemistry/)
-  - [Organic Chemistry](./Chemistry/Organic%20Chemistry/) — folder reserved for notes to be added later.
+  - [Organic Chemistry](./Chemistry/Organic%20Chemistry/)
 - [Mathematics](./Mathematics/README.md)
-- [Review Needed](./Review%20Needed/README.md) — PDFs the organizer could not classify safely.
+  - [Circles](./Mathematics/Circles/)
+- [Review Needed](./Review%20Needed/README.md) — only PDFs that still need manual identification.
 
 Every chapter has its own folder. Original PDF filenames are preserved.
 
