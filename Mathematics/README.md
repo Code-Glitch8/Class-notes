@@ -3,6 +3,7 @@
 Mathematics PDFs are grouped by chapter:
 
 - Basic Mathematics
+- Circles
 - Binomial Theorem
 - Complex Numbers
 - Permutations and Combinations
