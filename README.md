@@ -15,6 +15,16 @@ A chapter-wise library of Class 11/JEE study PDFs.
 
 Every chapter has its own folder. Original PDF filenames are preserved.
 
+## Study Notes & Important Questions
+
+Built from a complete page-level audit of all **364 source PDFs (12,839 pages)** — original PDFs remain unchanged:
+
+- **[Short note](./Short%20note/README.md)** — Chapter-wise revision notes ([Physics](./Short%20note/Physics/README.md) · [Chemistry](./Short%20note/Chemistry/README.md) · [Mathematics](./Short%20note/Mathematics/README.md))
+  - Highlight: **[RY Explosive Register](./Short%20note/Physics/RY%20Explosive%20Register.md)** (16/16 visually verified Physics shortcuts)
+- **[Imp question](./Imp%20question/README.md)** — Curated important & conceptual trap questions ([Physics](./Imp%20question/Physics/README.md) · [Chemistry](./Imp%20question/Chemistry/README.md) · [Mathematics](./Imp%20question/Mathematics/README.md))
+- **[study-materials-manifest.md](./study-materials-manifest.md)** — Page-by-page source manifest of all 364 PDFs
+- **[study-materials-audit.md](./study-materials-audit.md)** — Final audit report (coverage, question counts, shortages, anomalies)
+
 ## Automatic organization
 
 The GitHub Actions workflow **Organize Class Notes**:
