@@ -28,6 +28,7 @@ RULES = [
     ("Physics", "Work, Energy and Power", ["Work Energy and Power", "Work, Energy and Power"]),
 
     ("Chemistry/Physical Chemistry", "Chemical Equilibrium", ["Chemical Equilibrium"]),
+    ("Chemistry/Inorganic Chemistry", "Redox Reactions", ["Redox Reaction", "Redox Reactions"]),
     ("Chemistry/Physical Chemistry", "Ionic Equilibrium", ["Ionic Equilibrium"]),
     ("Chemistry/Physical Chemistry", "Some Basic Concepts of Chemistry", ["Some Basic Concepts of Chemistry"]),
     ("Chemistry/Physical Chemistry", "State of Matter", ["State of Matter"]),
@@ -35,7 +36,7 @@ RULES = [
     ("Chemistry/Physical Chemistry", "Thermodynamics", ["Thermodynamics"]),
 
     ("Chemistry/Organic Chemistry", "General Organic Chemistry",
-     ["General Organic Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", "Some Basic Principles of Organic Chemistry", "GOC"]),
+     ["General Organic Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", "Some Basic Principles of Organic Chemistry", "Some Basic Principles and Techniques", "GOC"]),
     ("Chemistry/Organic Chemistry", "Isomerism", ["Isomerism"]),
     ("Chemistry/Organic Chemistry", "Hydrocarbons", ["Hydrocarbons"]),
     ("Chemistry/Organic Chemistry", "Purification and Characterisation of Organic Compounds",
@@ -47,6 +48,7 @@ RULES = [
      ["Classification of Elements and Periodicity in Properties"]),
 
     ("Mathematics", "Basic Mathematics", ["Basic Mathematics"]),
+    ("Mathematics", "Circles", ["Circles"]),
     ("Mathematics", "Binomial Theorem", ["Binomial Theorem"]),
     ("Mathematics", "Complex Numbers", ["Complex Number"]),
     ("Mathematics", "Permutations and Combinations",
