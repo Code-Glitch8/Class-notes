@@ -1,3 +1,3 @@
 # Organic Chemistry
 
-No Organic Chemistry PDFs have been added yet. This folder is intentionally reserved for future notes.
+- [General Organic Chemistry](./General%20Organic%20Chemistry/) — foundational concepts and IUPAC nomenclature class notes.
