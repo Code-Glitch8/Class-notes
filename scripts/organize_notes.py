@@ -22,6 +22,7 @@ RULES = [
     ("Physics", "Laws of Motion - Friction", ["Laws of Motion Friction", "Laws of Motion"]),
     ("Physics", "Mathematical Tools", ["Mathematical Tools"]),
     ("Physics", "Motion in a Plane", ["Motion in a Plane"]),
+    ("Physics", "Rotational Motion", ["Rotational Motion", "Rotation"]),
     ("Physics", "Motion in a Straight Line", ["Motion in a Straight Line"]),
     ("Physics", "Scalars and Vectors", ["Scalars and Vectors"]),
     ("Physics", "Units and Measurements", ["Units and Measurements"]),
