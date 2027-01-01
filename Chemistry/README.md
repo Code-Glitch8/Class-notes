@@ -6,4 +6,4 @@ Chemistry is split into three branches:
 - [Inorganic Chemistry](./Inorganic%20Chemistry/)
 - [Organic Chemistry](./Organic%20Chemistry/)
 
-Organic Chemistry is currently an empty placeholder. Add its PDFs later; the organizer will use chapter names in filenames or the PDF's opening pages to file them.
+Organic Chemistry contains a General Organic Chemistry folder for foundational concepts and IUPAC naming notes. Inorganic Chemistry contains Redox Reactions.
