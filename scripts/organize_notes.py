@@ -154,12 +154,15 @@ def main() -> int:
     args = parser.parse_args()
 
     planned: list[tuple[Path, Path]] = []
+    excluded_dirs = {REVIEW_DIR, "Short note", "Imp question"}
+    excluded_root_files = {"README.pdf", "study-materials-manifest.pdf", "study-materials-audit.pdf"}
     pdfs = sorted(
         path for path in ROOT.rglob("*")
         if path.is_file()
         and path.suffix.lower() == ".pdf"
         and ".git" not in path.parts
-        and REVIEW_DIR not in path.parts
+        and not any(d in path.parts for d in excluded_dirs)
+        and not (path.parent == ROOT and path.name in excluded_root_files)
     )
 
     for source in pdfs:

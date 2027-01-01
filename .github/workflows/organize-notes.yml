@@ -5,6 +5,12 @@ on:
     paths:
       - "*.pdf"
       - "**/*.pdf"
+    paths-ignore:
+      - "Short note/**"
+      - "Imp question/**"
+      - "README.pdf"
+      - "study-materials-manifest.pdf"
+      - "study-materials-audit.pdf"
   schedule:
     # 21:00 UTC = 02:30 IST (next calendar day).
     - cron: "0 21 * * *"
